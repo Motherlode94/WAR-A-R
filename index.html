@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr" data-warlike-app="war-a-r">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11141b">
+<meta name="description" content="WAR A&R — suivi d'artistes : fiches, démos reçues, écoutes notées et décisions, enregistrés dans ce navigateur.">
+<title>WAR A&R — Suivi d'artistes</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><strong>WAR A&amp;R</strong><span>Suivi d'artistes</span></div>
+  <div class="actions">
+    <button type="button" id="newArtist" class="primary">Nouvel artiste</button>
+    <button type="button" id="exportJson">Sauvegarde (JSON)</button>
+    <button type="button" id="exportCsv">Tableur (CSV)</button>
+    <label class="file">Importer<input type="file" id="importFile" accept="application/json,.json"></label>
+  </div>
+</header>
+<p id="message" class="message" role="status"></p>
+<section class="summary" id="summary" aria-label="Vue d'ensemble"></section>
+<main class="layout">
+  <section class="list" aria-label="Artistes">
+    <div class="filters">
+      <input type="search" id="query" placeholder="Rechercher un nom, un genre, une ville…" aria-label="Rechercher">
+      <select id="statusFilter" aria-label="Filtrer par statut"></select>
+      <select id="tagFilter" aria-label="Filtrer par étiquette"></select>
+      <select id="sort" aria-label="Trier">
+        <option value="activity">Activité récente</option><option value="next">Échéance</option><option value="score">Meilleure note</option><option value="name">Nom</option>
+      </select>
+    </div>
+    <ul id="artists" class="rows"></ul>
+    <p id="empty" class="muted" hidden></p>
+  </section>
+  <section class="detail" id="detail" aria-label="Fiche de l'artiste" aria-live="polite"></section>
+</main>
+<footer>Les fiches restent dans ce navigateur, sur cet appareil : rien n'est envoyé. Pense à la sauvegarde JSON.</footer>
+
+<dialog id="artistDialog">
+  <form method="dialog" id="artistForm">
+    <h2 id="artistDialogTitle">Nouvel artiste</h2>
+    <label>Nom ou nom de scène<input name="name" required maxlength="80" autocomplete="off"></label>
+    <div class="pair"><label>Genre<input name="genre" maxlength="120"></label><label>Ville<input name="city" maxlength="120"></label></div>
+    <div class="pair"><label>E-mail<input name="email" type="email" maxlength="200"></label><label>Lien (profil, site)<input name="link" type="url" maxlength="500" placeholder="https://"></label></div>
+    <div class="pair"><label>Repéré via<input name="source" maxlength="120" placeholder="concert, recommandation…"></label><label>Étiquettes, séparées par des virgules<input name="tags" maxlength="400"></label></div>
+    <div class="pair"><label>Prochaine action<input name="nextAction" maxlength="120"></label><label>Échéance<input name="nextActionOn" type="date"></label></div>
+    <label>Notes<textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+    <p class="error" id="artistError" role="alert"></p>
+    <div class="buttons"><button type="button" value="cancel" id="artistCancel">Annuler</button><button type="submit" class="primary" value="save">Enregistrer</button></div>
+  </form>
+</dialog>
+<dialog id="confirmDialog">
+  <form method="dialog">
+    <p id="confirmText"></p>
+    <div class="buttons"><button value="cancel">Annuler</button><button value="ok" class="danger">Supprimer</button></div>
+  </form>
+</dialog>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
